@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="theme-color" content="#0a1a33" />
+    <meta name="description" content="Private concept for GEMCC3 Brokerage &amp; Realty, Cagayan de Oro. Sample listings and generated property images." />
+    <link rel="icon" href="/images/seal.jpg" />
+    <!--app-head-->
+    <title>GEMCC3 Brokerage &amp; Realty · Private concept</title>
+    <script>
+      /* Intro gate: runs before first paint. Plays the curtain on every first load (any route) unless reduced motion is set;
+         removes it if the app never claims it. sessionStorage gemcc3.intro="off" is a QA switch. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var pre = d.getAttribute("data-prerendered");
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        if (pre && (pre !== path || location.search || (history.state && history.state.usr))) {
+          d.setAttribute("data-pending", "");
+          setTimeout(function () { d.removeAttribute("data-pending"); }, 3000);
+        }
+        try {
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduce) return;
+          try { if (window.sessionStorage.getItem("gemcc3.intro") === "off") return; } catch (e) {}
+          d.setAttribute("data-intro", "play");
+          window.__introT0 = performance.now();
+          var gate = new MutationObserver(function () {
+            var shell = document.getElementById("shell");
+            if (!shell) return;
+            gate.disconnect();
+            if (d.hasAttribute("data-intro")) shell.inert = true;
+          });
+          gate.observe(d, {childList:true, subtree:true});
+          var drop = function () {
+            gate.disconnect();
+            if (window.__introClaimed) return;
+            d.removeAttribute("data-intro");
+            var shell = document.getElementById("shell");
+            if (shell) shell.inert = false;
+          };
+          setTimeout(drop, 3600);
+          addEventListener("keydown", function (e) { if (e.key === "Escape") drop(); });
+        } catch (e) {
+          d.removeAttribute("data-intro");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
